@@ -1,79 +1,57 @@
-﻿<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control
-    constructor="StyledSwitch"
-    control-type="standard"
-    description-key="Control_Description_Key"
-    display-name-key="Control_Display_Name_Key"
-    namespace="AlbanianXrm"
-    preview-image="img\preview-image.png"
-    version="1.0.1"
-  >
-    <external-service-usage enabled="false" />
-    <property
-      name="Value"
-      display-name-key="Property_Display_Key"
-      description-key="Property_Desc_Key"
-      of-type="TwoOptions"
-      usage="bound"
-      required="true"
-    />
-    <property
-      name="FalseHandleFill"
-      display-name-key="False_Handle_Fill_Display_Key"
-      description-key="False_Handle_Fill_Desc_Key"
-      of-type="SingleLine.Text"
-      usage="input"
-      required="false"
-      default-value=""
-    />
-    <property
-      name="FalseHandleImage"
-      display-name-key="False_Handle_Image_Display_Key"
-      description-key="False_Handle_Image_Desc_Key"
-      of-type="SingleLine.Text"
-      usage="input"
-      required="false"
-      default-value=""
-    />
-    <property
-      name="FalseTrackFill"
-      display-name-key="False_Track_Fill_Display_Key"
-      description-key="False_Track_Fill_Desc_Key"
-      of-type="SingleLine.Text"
-      usage="input"
-      required="false"
-      default-value=""
-    />
-    <property
-      name="TrueHandleFill"
-      display-name-key="True_Handle_Fill_Display_Key"
-      description-key="True_Handle_Fill_Desc_Key"
-      of-type="SingleLine.Text"
-      usage="input"
-      required="false"
-      default-value=""
-    />
-    <property
-      name="TrueHandleImage"
-      display-name-key="True_Handle_Image_Display_Key"
-      description-key="True_Handle_Image_Desc_Key"
-      of-type="SingleLine.Text"
-      usage="input"
-      required="false"
-      default-value=""
-    />
-    <property
-      name="TrueTrackFill"
-      display-name-key="True_Track_Fill_Display_Key"
-      description-key="True_Track_Fill_Desc_Key"
-      of-type="SingleLine.Text"
-      usage="input"
-      required="false"
-      default-value=""
-    />  
+  <control namespace="PcfRevamp" constructor="StyledSwitch" version="2.0.0"
+           display-name-key="Control_Name" description-key="Control_Desc"
+           control-type="virtual">
+
+    <!-- The Yes/No (two options) field the control is placed on -->
+    <property name="Value" display-name-key="Value_Name" description-key="Value_Desc"
+              of-type="TwoOptions" usage="bound" required="true" />
+
+    <!-- Text next to the switch. Empty: the field's own option labels. -->
+    <property name="OnText" display-name-key="OnText_Name" description-key="OnText_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="OffText" display-name-key="OffText_Name" description-key="OffText_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="LabelPosition" display-name-key="LabelPosition_Name" description-key="LabelPosition_Desc"
+              of-type="Enum" usage="input" required="false" default-value="after">
+      <value name="after" display-name-key="Position_After">after</value>
+      <value name="before" display-name-key="Position_Before">before</value>
+      <value name="above" display-name-key="Position_Above">above</value>
+      <value name="none" display-name-key="Position_None">none</value>
+    </property>
+
+    <property name="Size" display-name-key="Size_Name" description-key="Size_Desc"
+              of-type="Enum" usage="input" required="false" default-value="medium">
+      <value name="medium" display-name-key="Size_Medium">medium</value>
+      <value name="small" display-name-key="Size_Small">small</value>
+    </property>
+
+    <property name="ThumbIcons" display-name-key="ThumbIcons_Name" description-key="ThumbIcons_Desc"
+              of-type="Enum" usage="input" required="false" default-value="none">
+      <value name="none" display-name-key="Icons_None">none</value>
+      <value name="check" display-name-key="Icons_Check">check</value>
+      <value name="sunmoon" display-name-key="Icons_SunMoon">sunmoon</value>
+    </property>
+
+    <!-- Same names and meaning as the original control. Empty: the theme colour. -->
+    <property name="TrueTrackFill" display-name-key="TrueTrackFill_Name" description-key="TrueTrackFill_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="TrueHandleFill" display-name-key="TrueHandleFill_Name" description-key="TrueHandleFill_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="TrueHandleImage" display-name-key="TrueHandleImage_Name" description-key="TrueHandleImage_Desc"
+              of-type="Multiple" usage="input" required="false" />
+    <property name="FalseTrackFill" display-name-key="FalseTrackFill_Name" description-key="FalseTrackFill_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="FalseHandleFill" display-name-key="FalseHandleFill_Name" description-key="FalseHandleFill_Desc"
+              of-type="SingleLine.Text" usage="input" required="false" />
+    <property name="FalseHandleImage" display-name-key="FalseHandleImage_Name" description-key="FalseHandleImage_Desc"
+              of-type="Multiple" usage="input" required="false" />
+
     <resources>
-      <code order="1" path="index.ts" />     
+      <code path="index.ts" order="1" />
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
       <resx path="strings/StyledSwitch.1033.resx" version="1.0.0" />
     </resources>
   </control>

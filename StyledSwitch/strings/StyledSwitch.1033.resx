@@ -1,125 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<!--
-   Copyright 2022 Betim Beja, AlbanianXrm
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
--->
 <root>
-<xsd:schema id="root" xmlns="" xmlns:xsd="https://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
-<xsd:import namespace="https://www.w3.org/XML/1998/namespace" />
-<xsd:element name="root" msdata:IsDataSet="true">
-<xsd:complexType>
-<xsd:choice maxOccurs="unbounded">
-  <xsd:element name="metadata">
-	<xsd:complexType>
-	  <xsd:sequence>
-		<xsd:element name="value" type="xsd:string" minOccurs="0" />
-	  </xsd:sequence>
-	  <xsd:attribute name="name" use="required" type="xsd:string" />
-	  <xsd:attribute name="type" type="xsd:string" />
-	  <xsd:attribute name="mimetype" type="xsd:string" />
-	  <xsd:attribute ref="xml:space" />
-	</xsd:complexType>
-  </xsd:element>
-  <xsd:element name="assembly">
-	<xsd:complexType>
-	  <xsd:attribute name="alias" type="xsd:string" />
-	  <xsd:attribute name="name" type="xsd:string" />
-	</xsd:complexType>
-  </xsd:element>
-  <xsd:element name="data">
-	<xsd:complexType>
-	  <xsd:sequence>
-		<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-		<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
-	  </xsd:sequence>
-	  <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
-	  <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
-	  <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
-	  <xsd:attribute ref="xml:space" />
-	</xsd:complexType>
-  </xsd:element>
-  <xsd:element name="resheader">
-	<xsd:complexType>
-	  <xsd:sequence>
-		<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
-	  </xsd:sequence>
-	  <xsd:attribute name="name" type="xsd:string" use="required" />
-	</xsd:complexType>
-  </xsd:element>
-</xsd:choice>
-</xsd:complexType>
-</xsd:element>
-</xsd:schema>
-<resheader name="resmimetype">
-<value>text/microsoft-resx</value>
-</resheader>
-<resheader name="version">
-<value>2.0</value>
-</resheader>
-<resheader name="reader">
-<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-</resheader>
-<resheader name="writer">
-<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-</resheader>
-<data name="Control_Display_Name_Key" xml:space="preserve">
-    <value>AlbanianXrm's Styled Switch</value>
-</data>
-<data name="Control_Description_Key" xml:space="preserve">
-    <value>Display a TwoOptions field as a Switch with style</value>
-</data>
-<data name="Property_Display_Key" xml:space="preserve">
-    <value>Value</value>
-</data>
-<data name="Property_Desc_Key" xml:space="preserve">
-    <value>The TwoOptions Field</value>
-</data>
-<data name="False_Handle_Fill_Display_Key" xml:space="preserve">
-    <value>False Handle Fill</value>
-</data>
-<data name="False_Handle_Fill_Desc_Key" xml:space="preserve">
-    <value>The fill color of the handle when the switch value is false</value>
-</data>
-<data name="False_Handle_Image_Display_Key" xml:space="preserve">
-    <value>False Handle Image</value>
-</data>
-<data name="False_Handle_Image_Desc_Key" xml:space="preserve">
-    <value>The image inside the handle when the switch value is false</value>
-</data>
-<data name="False_Track_Fill_Display_Key" xml:space="preserve">
-    <value>False Track Fill</value>
-</data>
-<data name="False_Track_Fill_Desc_Key" xml:space="preserve">
-    <value>The fill color of the track when the switch value is false</value>
-</data>
-<data name="True_Handle_Fill_Display_Key" xml:space="preserve">
-    <value>True Handle Fill</value>
-</data>
-<data name="True_Handle_Fill_Desc_Key" xml:space="preserve">
-    <value>The fill color of the handle when the switch value is true</value>
-</data>
-<data name="True_Handle_Image_Display_Key" xml:space="preserve">
-    <value>True Handle Image</value>
-</data>
-<data name="True_Handle_Image_Desc_Key" xml:space="preserve">
-    <value>The image inside the handle when the switch value is true</value>
-</data>
-<data name="True_Track_Fill_Display_Key" xml:space="preserve">
-    <value>True Track Fill</value>
-</data>
-<data name="True_Track_Fill_Desc_Key" xml:space="preserve">
-    <value>The fill color of the track when the switch value is true</value>
-</data>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="Control_Name" xml:space="preserve"><value>Styled Switch</value></data>
+  <data name="Control_Desc" xml:space="preserve"><value>Shows a Yes/No field as a Fluent UI switch, with optional custom colours, icons and text. Revamp of AlbanianXrm&apos;s Styled Switch by Betim Beja.</value></data>
+
+  <data name="Value_Name" xml:space="preserve"><value>Yes/No field</value></data>
+  <data name="Value_Desc" xml:space="preserve"><value>The two options (Yes/No) field to show as a switch.</value></data>
+  <data name="OnText_Name" xml:space="preserve"><value>Text when on</value></data>
+  <data name="OnText_Desc" xml:space="preserve"><value>Text next to the switch when it is on. Leave empty to use the field&apos;s own label for Yes.</value></data>
+  <data name="OffText_Name" xml:space="preserve"><value>Text when off</value></data>
+  <data name="OffText_Desc" xml:space="preserve"><value>Text next to the switch when it is off. Leave empty to use the field&apos;s own label for No.</value></data>
+  <data name="LabelPosition_Name" xml:space="preserve"><value>Text position</value></data>
+  <data name="LabelPosition_Desc" xml:space="preserve"><value>Where the text goes, or hide it.</value></data>
+  <data name="Position_After" xml:space="preserve"><value>After the switch</value></data>
+  <data name="Position_Before" xml:space="preserve"><value>Before the switch</value></data>
+  <data name="Position_Above" xml:space="preserve"><value>Above the switch</value></data>
+  <data name="Position_None" xml:space="preserve"><value>No text</value></data>
+  <data name="Size_Name" xml:space="preserve"><value>Size</value></data>
+  <data name="Size_Desc" xml:space="preserve"><value>Size of the switch.</value></data>
+  <data name="Size_Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Size_Small" xml:space="preserve"><value>Small</value></data>
+  <data name="ThumbIcons_Name" xml:space="preserve"><value>Icons in the handle</value></data>
+  <data name="ThumbIcons_Desc" xml:space="preserve"><value>A small icon inside the round handle. Handle images, if set, replace these.</value></data>
+  <data name="Icons_None" xml:space="preserve"><value>None</value></data>
+  <data name="Icons_Check" xml:space="preserve"><value>Check and cross</value></data>
+  <data name="Icons_SunMoon" xml:space="preserve"><value>Sun and moon (as in the original)</value></data>
+
+  <data name="TrueTrackFill_Name" xml:space="preserve"><value>Track colour when on</value></data>
+  <data name="TrueTrackFill_Desc" xml:space="preserve"><value>Colour of the track when on, for example #1d00a3. Leave empty for the theme colour.</value></data>
+  <data name="TrueHandleFill_Name" xml:space="preserve"><value>Handle colour when on</value></data>
+  <data name="TrueHandleFill_Desc" xml:space="preserve"><value>Colour of the round handle when on. Leave empty for the theme colour.</value></data>
+  <data name="TrueHandleImage_Name" xml:space="preserve"><value>Handle image when on</value></data>
+  <data name="TrueHandleImage_Desc" xml:space="preserve"><value>SVG markup, or an https or data: image URL, shown inside the handle when on.</value></data>
+  <data name="FalseTrackFill_Name" xml:space="preserve"><value>Track colour when off</value></data>
+  <data name="FalseTrackFill_Desc" xml:space="preserve"><value>Colour of the track when off. Leave empty for the theme&apos;s outlined track.</value></data>
+  <data name="FalseHandleFill_Name" xml:space="preserve"><value>Handle colour when off</value></data>
+  <data name="FalseHandleFill_Desc" xml:space="preserve"><value>Colour of the round handle when off. Leave empty for the theme colour.</value></data>
+  <data name="FalseHandleImage_Name" xml:space="preserve"><value>Handle image when off</value></data>
+  <data name="FalseHandleImage_Desc" xml:space="preserve"><value>SVG markup, or an https or data: image URL, shown inside the handle when off.</value></data>
+
+  <data name="Fallback_On" xml:space="preserve"><value>On</value></data>
+  <data name="Fallback_Off" xml:space="preserve"><value>Off</value></data>
 </root>

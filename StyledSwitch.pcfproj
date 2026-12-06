@@ -8,8 +8,8 @@
   <Import Project="$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.props" Condition="Exists('$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.props')"/>
   
   <PropertyGroup>
-    <Name>MultiSwitch</Name>
-    <ProjectGuid>6cdc2417-87ab-46a7-a841-bfc74a9340b6</ProjectGuid>
+    <Name>StyledSwitch</Name>
+    <ProjectGuid>53500e3c-6072-49fa-a67b-e8059505f37b</ProjectGuid>
     <OutputPath>$(MSBuildThisFileDirectory)out\controls</OutputPath>
   </PropertyGroup>
 
@@ -22,7 +22,6 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.PowerApps.MSBuild.Pcf" Version="1.*"/>
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>
@@ -34,7 +33,6 @@
     <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\*.pcfproj.user"/>
     <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\*.sln"/>
     <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\node_modules\**"/>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\stories\**"/>
   </ItemGroup>
 
   <ItemGroup>
