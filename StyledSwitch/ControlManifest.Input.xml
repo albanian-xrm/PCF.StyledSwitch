@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="PcfRevamp" constructor="StyledSwitch" version="2.0.0"
+  <control namespace="AlbanianXrm" constructor="StyledSwitch" version="2.0.0"
            display-name-key="Control_Name" description-key="Control_Desc"
            control-type="virtual">
 
@@ -40,13 +40,13 @@
     <property name="TrueHandleFill" display-name-key="TrueHandleFill_Name" description-key="TrueHandleFill_Desc"
               of-type="SingleLine.Text" usage="input" required="false" />
     <property name="TrueHandleImage" display-name-key="TrueHandleImage_Name" description-key="TrueHandleImage_Desc"
-              of-type="Multiple" usage="input" required="false" />
+              of-type="SingleLine.Text" usage="input" required="false" />
     <property name="FalseTrackFill" display-name-key="FalseTrackFill_Name" description-key="FalseTrackFill_Desc"
               of-type="SingleLine.Text" usage="input" required="false" />
     <property name="FalseHandleFill" display-name-key="FalseHandleFill_Name" description-key="FalseHandleFill_Desc"
               of-type="SingleLine.Text" usage="input" required="false" />
     <property name="FalseHandleImage" display-name-key="FalseHandleImage_Name" description-key="FalseHandleImage_Desc"
-              of-type="Multiple" usage="input" required="false" />
+              of-type="SingleLine.Text" usage="input" required="false" />
 
     <resources>
       <code path="index.ts" order="1" />

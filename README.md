@@ -74,15 +74,9 @@ To get the day and night switch from 1.x, set:
 | Handle colour when on | `#86969b` |
 
 ## Upgrading from 1.x
-The colour and image properties keep their names, so their values carry across. Version 1.x used its purple and grey colours when a colour was left empty; 2.0 uses the theme instead (see the recipe above to get the old look back).
+2.0 keeps the control's name (`AlbanianXrm.StyledSwitch`) and all of its 1.x properties, so importing it over 1.x upgrades the forms that already use it; no form changes are needed. Colour and image values carry across.
 
-> The manifest namespace is currently `PcfRevamp`, which installs 2.0 as a separate control next to 1.x. Switching it back to `AlbanianXrm` would make 2.0 an in-place upgrade instead; this is still to be decided.
-
-As a separate control:
-1. Import this solution.
-2. On each form, open the field's **Components**, add **Styled Switch** and copy any colour or image values across.
-3. Remove the old control from the field, save and publish.
-4. When no form uses the old control, you can delete the 1.x solution.
+What looks different after the upgrade: 1.x used its purple and grey colours when a colour was left empty, and 2.0 uses the app's theme instead. To keep the old look, set the colours in the recipe above.
 
 ## Testing notes
 - Unit tests cover colour and image parsing and the label rules (`npm test`).
@@ -103,7 +97,7 @@ npm run storybook  # stories at http://localhost:6006
 
 Package a solution:
 ```bash
-pac solution init --publisher-name PcfRevamp --publisher-prefix pcfr --outputDirectory solution
+pac solution init --publisher-name <YourPublisher> --publisher-prefix <prefix> --outputDirectory solution
 cd solution
 pac solution add-reference --path ..
 dotnet build -c Release   # bin/Release/solution.zip (managed: set SolutionPackageType to Managed in the .cdsproj)
