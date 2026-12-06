@@ -1,6 +1,5 @@
 /*
    Copyright 2022 Betim Beja, AlbanianXrm
-   Copyright 2026 PCF Revamp contributors (Fluent UI v9 revamp)
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.

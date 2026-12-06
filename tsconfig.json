@@ -6,5 +6,5 @@
         "strict": true,
         "skipLibCheck": true
     },
-    "exclude": ["node_modules", "out", "tests"]
+    "exclude": ["node_modules", "out", "tests", "stories", ".storybook"]
 }

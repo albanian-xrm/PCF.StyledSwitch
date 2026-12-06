@@ -5,7 +5,7 @@ import globals from "globals";
 import typescriptEslint from "typescript-eslint";
 
 export default [
-  { ignores: ["**/generated", "out", "node_modules", "tests"] },
+  { ignores: ["**/generated", "out", "node_modules", "tests", "stories", ".storybook", "storybook-static"] },
   eslintjs.configs.recommended,
   ...typescriptEslint.configs.recommended,
   reactPlugin.configs.flat.recommended,
