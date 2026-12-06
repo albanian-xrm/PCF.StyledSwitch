@@ -14,16 +14,21 @@
    limitations under the License.
 */
 
-import type { StoryArgs } from "./StoryArgs";
+import type { StoryArgs } from './StoryArgs';
 
-export const defaultArgs : Partial<StoryArgs> = {
-    isVisible: true, 
-    isDisabled: false,
-    Value: false,
-    FalseHandleFill: undefined,
-    FalseHandleImage: undefined,
-    FalseTrackFill: undefined,
-    TrueHandleFill: undefined,
-    TrueHandleImage: undefined,
-    TrueTrackFill: undefined
-  }
+export const defaultArgs: Partial<StoryArgs> = {
+  isVisible: true,
+  isDisabled: false,
+  Value: false,
+  OnText: undefined,
+  OffText: undefined,
+  LabelPosition: 'after',
+  Size: 'medium',
+  ThumbIcons: 'none',
+  FalseHandleFill: undefined,
+  FalseHandleImage: undefined,
+  FalseTrackFill: undefined,
+  TrueHandleFill: undefined,
+  TrueHandleImage: undefined,
+  TrueTrackFill: undefined,
+};

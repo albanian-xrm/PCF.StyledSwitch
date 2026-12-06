@@ -14,199 +14,56 @@
    limitations under the License.
 */
 
-import { createElement } from 'react';
-import { Root, createRoot } from 'react-dom/client';
+import * as React from "react";
+import { webLightTheme } from "@fluentui/react-components";
+import { IInputs, IOutputs } from "./generated/ManifestTypes";
+import { LabelPosition, StyledSwitch as StyledSwitchView } from "./StyledSwitch";
+import { fieldOptionLabels, labelFor, readColor, readImage, readThumbIcons } from "./switch";
 
-import App from './App';
-import { IStyledSwitchProps } from './App.types';
-import { IInputs, IOutputs } from './generated/ManifestTypes';
-import { IHandler, Notifier, SwitchValue } from './notifier';
-import { showBanner } from './banner';
+export class StyledSwitch implements ComponentFramework.ReactControl<IInputs, IOutputs> {
+    private notifyOutputChanged: () => void;
+    private value = false;
 
-export class StyledSwitch implements ComponentFramework.StandardControl<IInputs, IOutputs> {
-  private _notifier = new Notifier<SwitchValue>();
-  private _disabledNotifier = new Notifier<boolean>();
-  private _stylesNotifier = new Notifier<IStyledSwitchProps>();
-  private _visibleNotifier = new Notifier<boolean>();
-  private _value: SwitchValue;
-  private _styles: IStyledSwitchProps;
-  private _disabled: boolean;
-  private _visible: boolean;
-  private _container: HTMLDivElement;
-  private _root: Root;
-  /**
-   * Empty constructor.
-   */
-  constructor() {}
-
-  /**
-   * Used to initialize the control instance. Controls can kick off remote server calls and other initialization actions here.
-   * Data-set values are not initialized here, use updateView.
-   * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to property names defined in the manifest, as well as utility functions.
-   * @param notifyOutputChanged A callback method to alert the framework that the control has new outputs ready to be retrieved asynchronously.
-   * @param state A piece of data that persists in one session for a single user. Can be set at any point in a controls life cycle by calling 'setControlState' in the Mode interface.
-   * @param container If a control is marked control-type='standard', it will receive an empty div element within which it can render its content.
-   */
-  public init(
-    context: ComponentFramework.Context<IInputs>,
-    notifyOutputChanged: () => void,
-    state: ComponentFramework.Dictionary,
-    container: HTMLDivElement,
-  ): void {
-    showBanner();
-    const onValueChanged: IHandler<SwitchValue> = (updatedValue) => {
-      this._value = updatedValue;
-      notifyOutputChanged();
-    };
-    this._container = container;
-    this._root = createRoot(container);
-    this._disabled = context.mode.isControlDisabled;
-    const disabled = this._disabled;
-    const initialValue = context.parameters.Value.raw;
-    this._value = initialValue;
-    const initialVisible = context.mode.isVisible;
-    this._visible = initialVisible;
-    const notifier = this._notifier;
-    const disabledNotifier = this._disabledNotifier;
-    const stylesNotifier = this._stylesNotifier;
-    const visibleNotifier = this._visibleNotifier;
-    context.mode.trackContainerResize(true);
-    const Width =
-      context.mode.allocatedWidth > 0
-        ? context.mode.allocatedWidth
-        : container.clientWidth > 0
-        ? container.clientWidth
-        : container.parentElement?.clientWidth;
-    const Height =
-      context.mode.allocatedHeight > 0
-        ? context.mode.allocatedHeight
-        : container.clientHeight > 0
-        ? container.clientHeight
-        : container.parentElement?.clientHeight;
-    this._styles = {
-      FalseHandleFill: context.parameters.FalseHandleFill.raw,
-      FalseHandleImage: context.parameters.FalseHandleImage.raw,
-      FalseTrackFill: context.parameters.FalseTrackFill.raw,
-      TrueHandleFill: context.parameters.TrueHandleFill.raw,
-      TrueHandleImage: context.parameters.TrueHandleImage.raw,
-      TrueTrackFill: context.parameters.TrueTrackFill.raw,
-      Width,
-      Height,
-    };
-    const app = createElement(
-      App,
-      {
-        disabled,
-        initialStyles: {...this._styles},
-        initialValue,
-        initialVisible,
-        onValueChanged,
-        notifier,
-        disabledNotifier,
-        stylesNotifier,
-        visibleNotifier,
-      }
-    );
-    // Add control initialization code
-    this._root.render(app);
-
-    if ((Width || 0) > 0 && (Height || 0) > 0) {
-      console.log(Width, Height);
-      return;
+    public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void): void {
+        this.notifyOutputChanged = notifyOutputChanged;
     }
 
-    context.factory.requestRender();
-  }
+    public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {
+        const p = context.parameters;
+        const field = p.Value;
+        this.value = field.raw === true;
 
-  /**
-   * Called when any value in the property bag has changed. This includes field values, data-sets, global values such as container height and width, offline status, control metadata values such as label, visible, etc.
-   * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to names defined in the manifest, as well as utility functions
-   */
-  public updateView(context: ComponentFramework.Context<IInputs>): void {
-    this.checkStyles(context);
-    this.checkDisabled(context.mode.isControlDisabled);
-    this.checkVisible(context.mode.isVisible);
-    this.checkSelection(context.parameters.Value.raw);
-  }
+        // Dataverse gives the column's own labels (Yes/No, Active/Inactive...). Canvas apps don't.
+        const meta = field.attributes as ComponentFramework.PropertyHelper.FieldPropertyMetadata.TwoOptionMetadata | undefined;
+        const fieldLabels = fieldOptionLabels(meta?.Options as { Label?: string; Value?: number }[] | undefined);
+        const fallback = { on: context.resources.getString("Fallback_On"), off: context.resources.getString("Fallback_Off") };
+        const custom = { on: p.OnText.raw ?? undefined, off: p.OffText.raw ?? undefined };
 
-  /**
-   * It is called by the framework prior to a control receiving new data.
-   * @returns an object based on nomenclature defined in manifest, expecting object[s] for property marked as “bound” or “output”
-   */
-  public getOutputs(): IOutputs {
-    return {
-      Value: this._value,
-    };
-  }
+        const position = (["after", "before", "above", "none"] as const).find((x) => x === p.LabelPosition.raw) ?? "after";
 
-  /**
-   * Called when the control is to be removed from the DOM tree. Controls should use this call for cleanup.
-   * i.e. cancelling any pending remote calls, removing listeners, etc.
-   */
-  public destroy(): void {
-    // Add code to cleanup control if necessary
-    this._root.unmount();
-  }
-
-  private checkDisabled(disabled: boolean) {
-    if (this._disabled === disabled) {
-      return;
+        return React.createElement(StyledSwitchView, {
+            checked: this.value,
+            label: labelFor(this.value, custom, fieldLabels, fallback),
+            labelPosition: position as LabelPosition,
+            size: p.Size.raw === "small" ? "small" : "medium",
+            icons: readThumbIcons(p.ThumbIcons.raw),
+            on: { track: readColor(p.TrueTrackFill.raw), handle: readColor(p.TrueHandleFill.raw), image: readImage(p.TrueHandleImage.raw) },
+            off: { track: readColor(p.FalseTrackFill.raw), handle: readColor(p.FalseHandleFill.raw), image: readImage(p.FalseHandleImage.raw) },
+            disabled: context.mode.isControlDisabled || field.security?.editable === false,
+            masked: field.security?.readable === false,
+            theme: context.fluentDesignLanguage?.tokenTheme ?? webLightTheme,
+            onChange: (checked: boolean) => {
+                this.value = checked;
+                this.notifyOutputChanged();
+            },
+        });
     }
-    this._disabled = disabled;
-    this._disabledNotifier.notify(this._disabled);
-  }
 
-  private checkVisible(visible: boolean) {
-    if (this._visible === visible) {
-      return;
+    public getOutputs(): IOutputs {
+        return { Value: this.value };
     }
-    this._visible = visible;
-    this._visibleNotifier.notify(this._visible);
-  }
 
-  private checkSelection(value: boolean) {
-    if (this._value === value) {
-      return;
+    public destroy(): void {
+        // Nothing to clean up: the platform unmounts the React tree.
     }
-    this._value = value;
-    this._notifier.notify(value);
-  }
-
-  private checkStyles(context: ComponentFramework.Context<IInputs>) {
-    const Width =
-      context.mode.allocatedWidth > 0
-        ? context.mode.allocatedWidth
-        : this._container.clientWidth > 0
-        ? this._container.clientWidth
-        : this._container.parentElement?.clientWidth;
-    const Height =
-      context.mode.allocatedHeight > 0
-        ? context.mode.allocatedHeight
-        : this._container.clientHeight > 0
-        ? this._container.clientHeight
-        : this._container.parentElement?.clientHeight;
-    if (
-      this._styles.FalseHandleFill === context.parameters.FalseHandleFill.raw &&
-      this._styles.FalseHandleImage === context.parameters.FalseHandleImage.raw &&
-      this._styles.FalseTrackFill === context.parameters.FalseTrackFill.raw &&
-      this._styles.TrueHandleFill === context.parameters.TrueHandleFill.raw &&
-      this._styles.TrueHandleImage === context.parameters.TrueHandleImage.raw &&
-      this._styles.TrueTrackFill === context.parameters.TrueTrackFill.raw &&
-      this._styles.Width === Width &&
-      this._styles.Height === Height
-    ) {
-      return;
-    }
-    this._styles = {
-      FalseHandleFill: context.parameters.FalseHandleFill.raw,
-      FalseHandleImage: context.parameters.FalseHandleImage.raw,
-      FalseTrackFill: context.parameters.FalseTrackFill.raw,
-      TrueHandleFill: context.parameters.TrueHandleFill.raw,
-      TrueHandleImage: context.parameters.TrueHandleImage.raw,
-      TrueTrackFill: context.parameters.TrueTrackFill.raw,
-      Width,
-      Height,
-    };
-    this._stylesNotifier.notify({...this._styles});
-  }
 }

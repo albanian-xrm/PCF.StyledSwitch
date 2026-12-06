@@ -17,19 +17,35 @@
 import type { IInputs, IOutputs } from '../StyledSwitch/generated/ManifestTypes';
 import type { StoryArgs } from './StoryArgs';
 
+import * as ReactDOM from 'react-dom';
 import { useArgs } from '@storybook/client-api';
 import {
-  ComponentFrameworkMockGenerator,
+  ComponentFrameworkMockGeneratorReact,
+  EnumPropertyMock,
   StringPropertyMock,
   TwoOptionsPropertyMock,
 } from '@shko.online/componentframework-mock';
 
-
 import { StyledSwitch as Component } from '../StyledSwitch';
+import resource from 'raw-loader!!../StyledSwitch/strings/StyledSwitch.1033.resx';
+
+const TEXT_PARAMETERS = [
+  'OnText',
+  'OffText',
+  'LabelPosition',
+  'Size',
+  'ThumbIcons',
+  'FalseHandleFill',
+  'FalseHandleImage',
+  'FalseTrackFill',
+  'TrueHandleFill',
+  'TrueHandleImage',
+  'TrueTrackFill',
+] as const;
 
 const renderGenerator = () => {
   let container: HTMLDivElement;
-  let mockGenerator: ComponentFrameworkMockGenerator<IInputs, IOutputs>;
+  let mockGenerator: ComponentFrameworkMockGeneratorReact<IInputs, IOutputs>;
 
   return function () {
     const [args, updateArgs] = useArgs<StoryArgs>();
@@ -37,30 +53,27 @@ const renderGenerator = () => {
       container = document.createElement('div');
       container.style.height = '100%';
       container.style.width = '100%';
-      mockGenerator = new ComponentFrameworkMockGenerator(
-        Component,
-        {
-          Value: TwoOptionsPropertyMock,
-          FalseHandleFill: StringPropertyMock,
-          FalseHandleImage: StringPropertyMock,
-          FalseTrackFill: StringPropertyMock,
-          TrueHandleFill: StringPropertyMock,
-          TrueHandleImage: StringPropertyMock,
-          TrueTrackFill: StringPropertyMock,
-        },
-        container,
-      );
+      mockGenerator = new ComponentFrameworkMockGeneratorReact(Component, {
+        Value: TwoOptionsPropertyMock,
+        OnText: StringPropertyMock,
+        OffText: StringPropertyMock,
+        LabelPosition: EnumPropertyMock,
+        Size: EnumPropertyMock,
+        ThumbIcons: EnumPropertyMock,
+        FalseHandleFill: StringPropertyMock,
+        FalseHandleImage: StringPropertyMock,
+        FalseTrackFill: StringPropertyMock,
+        TrueHandleFill: StringPropertyMock,
+        TrueHandleImage: StringPropertyMock,
+        TrueTrackFill: StringPropertyMock,
+      });
+      mockGenerator.SetControlResource(resource);
 
       mockGenerator.context.mode.isControlDisabled = args.isDisabled;
       mockGenerator.context.mode.isVisible = args.isVisible;
       mockGenerator.context._SetCanvasItems({
         Value: args.Value,
-        FalseHandleFill: args.FalseHandleFill,
-        FalseHandleImage: args.FalseHandleImage,
-        FalseTrackFill: args.FalseTrackFill,
-        TrueHandleFill: args.TrueHandleFill,
-        TrueHandleImage: args.TrueHandleImage,
-        TrueTrackFill: args.TrueTrackFill,
+        ...Object.fromEntries(TEXT_PARAMETERS.map((name) => [name, args[name]])),
       });
 
       mockGenerator.onOutputChanged.callsFake(() => {
@@ -71,23 +84,18 @@ const renderGenerator = () => {
       mockGenerator.ExecuteInit();
     }
 
-    if (mockGenerator) {
-      mockGenerator.context.mode.isVisible = args.isVisible;
-      mockGenerator.context.mode.isControlDisabled = args.isDisabled;
-      mockGenerator.context._parameters.Value._SetValue(args.Value);
-      mockGenerator.context._parameters.FalseHandleFill._SetValue(args.FalseHandleFill);
-      mockGenerator.context._parameters.FalseHandleImage._SetValue(args.FalseHandleImage);
-      mockGenerator.context._parameters.FalseTrackFill._SetValue(args.FalseTrackFill);
-      mockGenerator.context._parameters.TrueHandleFill._SetValue(args.TrueHandleFill);
-      mockGenerator.context._parameters.TrueHandleImage._SetValue(args.TrueHandleImage);
-      mockGenerator.context._parameters.TrueTrackFill._SetValue(args.TrueTrackFill);
-    
-      mockGenerator.ExecuteUpdateView();
+    mockGenerator.context.mode.isVisible = args.isVisible;
+    mockGenerator.context.mode.isControlDisabled = args.isDisabled;
+    mockGenerator.context._parameters.Value._SetValue(args.Value);
+    for (const name of TEXT_PARAMETERS) {
+      mockGenerator.context._parameters[name]._SetValue(args[name] as never);
     }
+
+    if (args.isVisible) ReactDOM.render(mockGenerator.ExecuteUpdateView(), container);
+    else ReactDOM.unmountComponentAtNode(container);
 
     return container;
   };
 };
 
 export default renderGenerator;
-

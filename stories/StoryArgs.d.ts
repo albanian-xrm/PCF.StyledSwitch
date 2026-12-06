@@ -18,6 +18,11 @@ export interface StoryArgs {
   isVisible: boolean;
   isDisabled: boolean;
   Value: boolean;
+  OnText: string;
+  OffText: string;
+  LabelPosition: string;
+  Size: string;
+  ThumbIcons: string;
   FalseHandleFill: string;
   FalseHandleImage: string;
   FalseTrackFill: string;
