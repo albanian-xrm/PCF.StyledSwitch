@@ -20,9 +20,9 @@ export interface StoryArgs {
   Value: boolean;
   OnText: string;
   OffText: string;
-  LabelPosition: string;
-  Size: string;
-  ThumbIcons: string;
+  LabelPosition: 'after' | 'before' | 'above' | 'none';
+  Size: 'medium' | 'small';
+  ThumbIcons: 'none' | 'check' | 'sunmoon';
   FalseHandleFill: string;
   FalseHandleImage: string;
   FalseTrackFill: string;

@@ -18,14 +18,6 @@ import type { ArgTypes } from '@storybook/html';
 import type { StoryArgs } from './StoryArgs';
 import { getFromResource } from './getFromResource';
 
-const parameter = (key: string, control: ArgTypes<StoryArgs>[string]['control'], options?: string[]) => ({
-  name: getFromResource(`${key}_Name`),
-  description: getFromResource(`${key}_Desc`),
-  control,
-  options,
-  table: { category: 'Parameters' },
-});
-
 export const argTypes: Partial<ArgTypes<StoryArgs>> = {
   isDisabled: {
     name: 'Disabled',
@@ -43,16 +35,103 @@ export const argTypes: Partial<ArgTypes<StoryArgs>> = {
       defaultValue: { summary: 'true' },
     },
   },
-  Value: parameter('Value', 'boolean'),
-  OnText: parameter('OnText', { type: 'text' }),
-  OffText: parameter('OffText', { type: 'text' }),
-  LabelPosition: parameter('LabelPosition', { type: 'radio' }, ['after', 'before', 'above', 'none']),
-  Size: parameter('Size', { type: 'radio' }, ['medium', 'small']),
-  ThumbIcons: parameter('ThumbIcons', { type: 'radio' }, ['none', 'check', 'sunmoon']),
-  FalseHandleFill: parameter('FalseHandleFill', { type: 'color' }),
-  FalseHandleImage: parameter('FalseHandleImage', { type: 'text' }),
-  FalseTrackFill: parameter('FalseTrackFill', { type: 'color' }),
-  TrueHandleFill: parameter('TrueHandleFill', { type: 'color' }),
-  TrueHandleImage: parameter('TrueHandleImage', { type: 'text' }),
-  TrueTrackFill: parameter('TrueTrackFill', { type: 'color' }),
+  Value:{
+      name: getFromResource('Property_Display_Key'),
+      description: getFromResource('Property_Desc_Key'),
+      control: 'boolean',
+      table: {
+        category: 'Parameters'
+      },
+    },
+  OnText: {
+    name: getFromResource('On_Text_Display_Key'),
+    description: getFromResource('On_Text_Desc_Key'),
+    control: { type: 'text' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  OffText: {
+    name: getFromResource('Off_Text_Display_Key'),
+    description: getFromResource('Off_Text_Desc_Key'),
+    control: { type: 'text' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  LabelPosition: {
+    name: getFromResource('Label_Position_Display_Key'),
+    description: getFromResource('Label_Position_Desc_Key'),
+    control: { type: 'radio' },
+    options: ['after', 'before', 'above', 'none'],
+    table: {
+      category: 'Parameters',
+    },
+  },
+  Size: {
+    name: getFromResource('Size_Display_Key'),
+    description: getFromResource('Size_Desc_Key'),
+    control: { type: 'radio' },
+    options: ['medium', 'small'],
+    table: {
+      category: 'Parameters',
+    },
+  },
+  ThumbIcons: {
+    name: getFromResource('Thumb_Icons_Display_Key'),
+    description: getFromResource('Thumb_Icons_Desc_Key'),
+    control: { type: 'radio' },
+    options: ['none', 'check', 'sunmoon'],
+    table: {
+      category: 'Parameters',
+    },
+  },
+  FalseHandleFill: {
+      name: getFromResource('False_Handle_Fill_Display_Key'),
+      description: getFromResource('False_Handle_Fill_Desc_Key'),
+      control: { type: 'color' },
+      table: {
+        category: 'Parameters',
+      },
+    },
+  FalseHandleImage: {
+    name: getFromResource('False_Handle_Image_Display_Key'),
+    description: getFromResource('False_Handle_Image_Desc_Key'),
+    control: { type: 'text' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  FalseTrackFill:{
+    name: getFromResource('False_Track_Fill_Display_Key'),
+    description: getFromResource('False_Track_Fill_Desc_Key'),
+    control: { type: 'color' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  TrueHandleFill: {
+    name: getFromResource('True_Handle_Fill_Display_Key'),
+    description: getFromResource('True_Handle_Fill_Desc_Key'),
+    control: { type: 'color' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  TrueHandleImage: {
+    name: getFromResource('True_Handle_Image_Display_Key'),
+    description: getFromResource('True_Handle_Image_Desc_Key'),
+    control: { type: 'text' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  TrueTrackFill: {
+    name: getFromResource('True_Track_Fill_Display_Key'),
+    description: getFromResource('True_Track_Fill_Desc_Key'),
+    control: { type: 'color' },
+    table: {
+      category: 'Parameters',
+    },
+  }
 };
