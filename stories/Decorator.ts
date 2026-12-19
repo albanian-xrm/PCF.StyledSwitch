@@ -14,11 +14,10 @@
    limitations under the License.
 */
 
-import type { HtmlRenderer } from '@storybook/html';
-import type { DecoratorFunction } from '@storybook/types';
+import type { Decorator as StoryDecorator } from '@storybook/html';
 import type { StoryArgs } from './StoryArgs';
 
-export const Decorator: DecoratorFunction<HtmlRenderer, StoryArgs> = (Story) => {
+export const Decorator: StoryDecorator<StoryArgs> = (Story) => {
   var container = document.createElement('div');
   container.style.margin = '2em';
   container.style.padding = '1em';

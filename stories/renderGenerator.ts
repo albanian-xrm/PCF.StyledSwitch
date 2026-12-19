@@ -18,7 +18,7 @@ import type { IInputs, IOutputs } from '../StyledSwitch/generated/ManifestTypes'
 import type { StoryArgs } from './StoryArgs';
 
 import * as ReactDOM from 'react-dom';
-import { useArgs } from '@storybook/client-api';
+import { useArgs } from '@storybook/preview-api';
 import {
   ComponentFrameworkMockGeneratorReact,
   EnumPropertyMock,
