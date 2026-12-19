@@ -122,4 +122,67 @@
 <data name="True_Track_Fill_Desc_Key" xml:space="preserve">
     <value>The fill color of the track when the switch value is true</value>
 </data>
+<data name="On_Text_Display_Key" xml:space="preserve">
+    <value>On Text</value>
+</data>
+<data name="On_Text_Desc_Key" xml:space="preserve">
+    <value>The text next to the switch when the value is true. Leave empty to use the field's own label</value>
+</data>
+<data name="Off_Text_Display_Key" xml:space="preserve">
+    <value>Off Text</value>
+</data>
+<data name="Off_Text_Desc_Key" xml:space="preserve">
+    <value>The text next to the switch when the value is false. Leave empty to use the field's own label</value>
+</data>
+<data name="Label_Position_Display_Key" xml:space="preserve">
+    <value>Text Position</value>
+</data>
+<data name="Label_Position_Desc_Key" xml:space="preserve">
+    <value>The position of the text relative to the switch</value>
+</data>
+<data name="Label_Position_After_Key" xml:space="preserve">
+    <value>After the switch</value>
+</data>
+<data name="Label_Position_Before_Key" xml:space="preserve">
+    <value>Before the switch</value>
+</data>
+<data name="Label_Position_Above_Key" xml:space="preserve">
+    <value>Above the switch</value>
+</data>
+<data name="Label_Position_None_Key" xml:space="preserve">
+    <value>No text</value>
+</data>
+<data name="Size_Display_Key" xml:space="preserve">
+    <value>Size</value>
+</data>
+<data name="Size_Desc_Key" xml:space="preserve">
+    <value>The size of the switch</value>
+</data>
+<data name="Size_Medium_Key" xml:space="preserve">
+    <value>Medium</value>
+</data>
+<data name="Size_Small_Key" xml:space="preserve">
+    <value>Small</value>
+</data>
+<data name="Thumb_Icons_Display_Key" xml:space="preserve">
+    <value>Handle Icons</value>
+</data>
+<data name="Thumb_Icons_Desc_Key" xml:space="preserve">
+    <value>The icon inside the handle. Handle images, if set, replace it</value>
+</data>
+<data name="Thumb_Icons_None_Key" xml:space="preserve">
+    <value>None</value>
+</data>
+<data name="Thumb_Icons_Check_Key" xml:space="preserve">
+    <value>Check and cross</value>
+</data>
+<data name="Thumb_Icons_SunMoon_Key" xml:space="preserve">
+    <value>Sun and moon</value>
+</data>
+<data name="Fallback_On" xml:space="preserve">
+    <value>On</value>
+</data>
+<data name="Fallback_Off" xml:space="preserve">
+    <value>Off</value>
+</data>
 </root>

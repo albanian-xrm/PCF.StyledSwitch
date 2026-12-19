@@ -2,12 +2,12 @@
 <manifest>
   <control
     constructor="StyledSwitch"
-    control-type="standard"
+    control-type="virtual"
     description-key="Control_Description_Key"
     display-name-key="Control_Display_Name_Key"
     namespace="AlbanianXrm"
-    preview-image="img\preview-image.png"
-    version="1.0.1"
+    preview-image="img/preview-image.png"
+    version="2.0.0"
   >
     <external-service-usage enabled="false" />
     <property
@@ -72,8 +72,67 @@
       required="false"
       default-value=""
     />  
+    <property
+      name="OnText"
+      display-name-key="On_Text_Display_Key"
+      description-key="On_Text_Desc_Key"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false"
+      default-value=""
+    />
+    <property
+      name="OffText"
+      display-name-key="Off_Text_Display_Key"
+      description-key="Off_Text_Desc_Key"
+      of-type="SingleLine.Text"
+      usage="input"
+      required="false"
+      default-value=""
+    />
+    <property
+      name="LabelPosition"
+      display-name-key="Label_Position_Display_Key"
+      description-key="Label_Position_Desc_Key"
+      of-type="Enum"
+      usage="input"
+      required="false"
+      default-value="after"
+    >
+      <value name="after" display-name-key="Label_Position_After_Key">after</value>
+      <value name="before" display-name-key="Label_Position_Before_Key">before</value>
+      <value name="above" display-name-key="Label_Position_Above_Key">above</value>
+      <value name="none" display-name-key="Label_Position_None_Key">none</value>
+    </property>
+    <property
+      name="Size"
+      display-name-key="Size_Display_Key"
+      description-key="Size_Desc_Key"
+      of-type="Enum"
+      usage="input"
+      required="false"
+      default-value="medium"
+    >
+      <value name="medium" display-name-key="Size_Medium_Key">medium</value>
+      <value name="small" display-name-key="Size_Small_Key">small</value>
+    </property>
+    <property
+      name="ThumbIcons"
+      display-name-key="Thumb_Icons_Display_Key"
+      description-key="Thumb_Icons_Desc_Key"
+      of-type="Enum"
+      usage="input"
+      required="false"
+      default-value="none"
+    >
+      <value name="none" display-name-key="Thumb_Icons_None_Key">none</value>
+      <value name="check" display-name-key="Thumb_Icons_Check_Key">check</value>
+      <value name="sunmoon" display-name-key="Thumb_Icons_SunMoon_Key">sunmoon</value>
+    </property>
     <resources>
       <code order="1" path="index.ts" />     
+      <platform-library name="React" version="16.14.0" />
+      <platform-library name="Fluent" version="9.46.2" />
       <resx path="strings/StyledSwitch.1033.resx" version="1.0.0" />
     </resources>
   </control>

@@ -43,6 +43,49 @@ export const argTypes: Partial<ArgTypes<StoryArgs>> = {
         category: 'Parameters'
       },
     },
+  OnText: {
+    name: getFromResource('On_Text_Display_Key'),
+    description: getFromResource('On_Text_Desc_Key'),
+    control: { type: 'text' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  OffText: {
+    name: getFromResource('Off_Text_Display_Key'),
+    description: getFromResource('Off_Text_Desc_Key'),
+    control: { type: 'text' },
+    table: {
+      category: 'Parameters',
+    },
+  },
+  LabelPosition: {
+    name: getFromResource('Label_Position_Display_Key'),
+    description: getFromResource('Label_Position_Desc_Key'),
+    control: { type: 'radio' },
+    options: ['after', 'before', 'above', 'none'],
+    table: {
+      category: 'Parameters',
+    },
+  },
+  Size: {
+    name: getFromResource('Size_Display_Key'),
+    description: getFromResource('Size_Desc_Key'),
+    control: { type: 'radio' },
+    options: ['medium', 'small'],
+    table: {
+      category: 'Parameters',
+    },
+  },
+  ThumbIcons: {
+    name: getFromResource('Thumb_Icons_Display_Key'),
+    description: getFromResource('Thumb_Icons_Desc_Key'),
+    control: { type: 'radio' },
+    options: ['none', 'check', 'sunmoon'],
+    table: {
+      category: 'Parameters',
+    },
+  },
   FalseHandleFill: {
       name: getFromResource('False_Handle_Fill_Display_Key'),
       description: getFromResource('False_Handle_Fill_Desc_Key'),
